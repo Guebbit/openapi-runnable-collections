@@ -1,0 +1,61 @@
+{
+    "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+    "_comment": [
+        "Mutation testing: breaks the source on purpose and checks the tests notice. A mutant that",
+        "leaves the suite green is a bug the tests cannot see — unlike line coverage, this cannot be",
+        "satisfied by executing code without asserting on it.",
+        "",
+        "── THE GATE IS PER FILE, NOT A GLOBAL PERCENTAGE ────────────────────────────────────────",
+        "`thresholds.break` is null on purpose. A single global number lets one thoroughly tested",
+        "file carry a weak one, and lets a file rot all the way down while the headline holds.",
+        "`npm run test:mutation:check` gates each file against its own recorded score in",
+        "mutation-baseline.json, and only ever ratchets upward.",
+        "",
+        "── CONCURRENCY IS A PROPERTY OF THE MACHINE ─────────────────────────────────────────────",
+        "`concurrency` and the per-worker heap are NOT set here. This file is committed and shared;",
+        "a laptop and a 16-core desktop should disagree without either editing a tracked file. They",
+        "come from `.env` via `scripts/mutation.ts` — see `.env-example`.",
+        "",
+        "── WHY enableFindRelatedTests IS OFF ───────────────────────────────────────────────────",
+        "It makes Stryker narrow each mutant's run with `jest --findRelatedTests <file>`. That flag",
+        "returns NOTHING for this repo: the source imports its siblings with explicit `.js`",
+        "specifiers, which jest's dependency graph resolves literally while `moduleNameMapper`",
+        "rewrites them only at require time. The filter therefore hid the byte-exact golden suite",
+        "from every mutant and reported ~60% while the tests were in fact catching them. Verify",
+        "with `npx jest --findRelatedTests src/index.ts --listTests` before turning it back on.",
+        "`coverageAnalysis: perTest` already restricts each mutant to the tests that reached it.",
+        "",
+        "── SCOPE ────────────────────────────────────────────────────────────────────────────────",
+        "Everything in `src`. `types.ts` is included even though it is nearly all interfaces: the",
+        "constants it does export (COLLECTION_TOOLS, HTTP_METHODS) drive real branching, and a file",
+        "excluded from the report reads exactly like a file with no survivors."
+    ],
+    "packageManager": "npm",
+    "testRunner": "jest",
+    "jest": {
+        "projectType": "custom",
+        "configFile": "jest.config.ts",
+        "enableFindRelatedTests": false
+    },
+    "checkers": ["typescript"],
+    "tsconfigFile": "tsconfig.json",
+    "reporters": ["html", "clear-text", "progress", "json"],
+    "htmlReporter": {
+        "fileName": "reports/mutation/index.html"
+    },
+    "jsonReporter": {
+        "fileName": "reports/mutation/mutation.json"
+    },
+    "coverageAnalysis": "perTest",
+    "incremental": true,
+    "incrementalFile": "reports/stryker-incremental.json",
+    "mutate": ["src/**/*.ts"],
+    "ignorePatterns": ["coverage/**", "reports/**", "dist/**"],
+    "thresholds": {
+        "high": 95,
+        "low": 90,
+        "break": null
+    },
+    "timeoutMS": 30000,
+    "maxTestRunnerReuse": 5
+}

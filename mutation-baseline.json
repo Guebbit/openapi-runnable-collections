@@ -1,0 +1,50 @@
+{
+    "src/emitters/bruno.ts": {
+        "total": 95.71,
+        "covered": 95.71
+    },
+    "src/emitters/insomnia.ts": {
+        "total": 95.16,
+        "covered": 95.16
+    },
+    "src/emitters/mockoon.ts": {
+        "total": 95.56,
+        "covered": 95.56
+    },
+    "src/emitters/postman.ts": {
+        "total": 94.9,
+        "covered": 95.88
+    },
+    "src/emitters/registry.ts": {
+        "total": 100,
+        "covered": 100
+    },
+    "src/emitters/shared.ts": {
+        "total": 95.83,
+        "covered": 95.83
+    },
+    "src/index.ts": {
+        "total": 94.44,
+        "covered": 94.44
+    },
+    "src/probes.ts": {
+        "total": 100,
+        "covered": 100
+    },
+    "src/requests.ts": {
+        "total": 97.3,
+        "covered": 97.3
+    },
+    "src/spec.ts": {
+        "total": 88.89,
+        "covered": 88.89
+    },
+    "src/stable.ts": {
+        "total": 100,
+        "covered": 100
+    },
+    "src/values.ts": {
+        "total": 93.75,
+        "covered": 93.75
+    }
+}

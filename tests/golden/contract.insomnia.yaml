@@ -1,0 +1,282 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Fixture API
+meta:
+  id: wrk_b112a43e8f9b2b8e1c0a17f7a2d9547d
+  created: 1767225600000
+  modified: 1767225600000
+  description: ""
+collection:
+  - name: Products
+    meta:
+      id: fld_fbdc4f23f93125bbeeae800c4fc78f89
+      created: 1767225600000
+      modified: 1767225600000
+      sortKey: 0
+      description: ""
+    children:
+      - url: "{{ _.baseURL }}/products?page=1"
+        name: List products
+        meta:
+          id: req_794086abb0a325d517402a02a7f2bced
+          created: 1767225600000
+          modified: 1767225600000
+          isPrivate: false
+          description: List products
+          sortKey: 1
+        method: GET
+        headers:
+          - name: Accept
+            value: application/json
+        authentication:
+          type: bearer
+          disabled: true
+          token: ""
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseURL }}/products"
+        name: Create a product
+        meta:
+          id: req_0cc65a6f4915e4924beef709df02a074
+          created: 1767225600000
+          modified: 1767225600000
+          isPrivate: false
+          description: Create a product
+          sortKey: 2
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "id": "65dc8a99604c307b702b5ccc",
+              "title": "Seeded Product",
+              "price": 19.99,
+              "active": true,
+              "related": [
+                null
+              ]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Accept
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseURL }}/products/65dc8a99604c307b702b5ccc"
+        name: Get a product
+        meta:
+          id: req_17c157157855cc8e82db06846026063a
+          created: 1767225600000
+          modified: 1767225600000
+          isPrivate: false
+          description: Get a product
+          sortKey: 3
+        method: GET
+        headers:
+          - name: Accept
+            value: application/json
+        authentication:
+          type: bearer
+          disabled: true
+          token: ""
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Cart
+    meta:
+      id: fld_8bfb4e1aa590eab8f08f837b97acf580
+      created: 1767225600000
+      modified: 1767225600000
+      sortKey: 1000
+      description: ""
+    children:
+      - url: "{{ _.baseURL }}/cart"
+        name: Get cart
+        meta:
+          id: req_890a7f8e02ad127c4f5669d211ea3ec8
+          created: 1767225600000
+          modified: 1767225600000
+          isPrivate: false
+          description: Get cart
+          sortKey: 1001
+        method: GET
+        headers:
+          - name: Accept
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseURL }}/cart"
+        name: Add to cart
+        meta:
+          id: req_fc7e94b368e9ba50f8b2a02f1b41c061
+          created: 1767225600000
+          modified: 1767225600000
+          isPrivate: false
+          description: Add to cart
+          sortKey: 1002
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "productId": "65dc8a99604c307b702b5ccc",
+              "quantity": 2
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Accept
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseURL }}/cart"
+        name: "Probe: a quantity the schema forbids"
+        meta:
+          id: req_fc7e94b368e9ba50f8b2a02f1b41c061
+          created: 1767225600000
+          modified: 1767225600000
+          isPrivate: false
+          description: Zero, where the contract requires at least one.
+          sortKey: 1003
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "productId": "65dc8a99604c307b702b5ccc",
+              "quantity": 0
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Accept
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseURL }}/cart?dryRun=true"
+        name: "Probe: add without a token"
+        meta:
+          id: req_8a109a7ff4b94a03d978f1c5ad8fe25c
+          created: 1767225600000
+          modified: 1767225600000
+          isPrivate: false
+          description: The contract describes the 401 but not a request that earns one.
+          sortKey: 1004
+        method: POST
+        headers:
+          - name: Accept
+            value: application/json
+          - name: X-Debug
+            value: probe
+        authentication:
+          type: bearer
+          disabled: true
+          token: ""
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Account & Auth
+    meta:
+      id: fld_ca20728d35f00c3a4c21b1fc8b0086b5
+      created: 1767225600000
+      modified: 1767225600000
+      sortKey: 2000
+      description: ""
+    children:
+      - url: "{{ _.baseURL }}/account/login"
+        name: Log in
+        meta:
+          id: req_a6a8647ee4dcc7c8cba1c2933385bed4
+          created: 1767225600000
+          modified: 1767225600000
+          isPrivate: false
+          description: Log in
+          sortKey: 2001
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "user@example.com",
+              "password": "correct-horse"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Accept
+            value: application/json
+        authentication:
+          type: bearer
+          disabled: true
+          token: ""
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_1405df66cbe219b0bf6355bc3d60361a
+    created: 1767225600000
+    modified: 1767225600000
+    isPrivate: false
+  data:
+    baseURL: http://localhost:3000
+    token: ""

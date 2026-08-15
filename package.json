@@ -1,0 +1,106 @@
+{
+    "name": "@guebbit/openapi-runnable-collections",
+    "version": "0.1.0",
+    "description": "Generate API client collections (Bruno, Insomnia, Mockoon, Postman) from an OpenAPI document, filled with values from your seed dataset so every request actually runs.",
+    "keywords": [
+        "openapi",
+        "swagger",
+        "bruno",
+        "insomnia",
+        "mockoon",
+        "postman",
+        "collection",
+        "api-client",
+        "mock-server",
+        "seed",
+        "fixtures",
+        "contract",
+        "deterministic"
+    ],
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/guebbit/openapi-runnable-collections.git"
+    },
+    "bugs": {
+        "url": "https://github.com/guebbit/openapi-runnable-collections/issues"
+    },
+    "homepage": "https://github.com/guebbit/openapi-runnable-collections#readme",
+    "type": "module",
+    "sideEffects": false,
+    "main": "./dist/cjs/index.js",
+    "module": "./dist/esm/index.js",
+    "types": "./dist/cjs/index.d.ts",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+            },
+            "require": {
+                "types": "./dist/cjs/index.d.ts",
+                "default": "./dist/cjs/index.js"
+            }
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "prepare": "husky",
+        "build": "node scripts/build.mjs",
+        "typecheck": "tsc -p tsconfig.json",
+        "lint": "eslint",
+        "lint:fix": "eslint --fix",
+        "prettier:check": "prettier --check .",
+        "prettier:fix": "prettier --write .",
+        "test": "jest",
+        "test:coverage": "jest --coverage",
+        "test:pack": "node scripts/pack-smoke.mjs",
+        "test:mutation": "tsx scripts/mutation.ts",
+        "test:mutation:check": "node scripts/mutation-baseline.mjs",
+        "test:golden:update": "tsx scripts/update-golden.ts",
+        "update:all": "npm-check-updates -u",
+        "complete:check": "npm run lint && npm run prettier:check && npm run typecheck && npm run build && npm run test",
+        "complete": "npm run lint:fix && npm run prettier:fix && npm run typecheck && npm run build && npm run test && npm run test:pack",
+        "publish:public": "npm run complete && npm publish --access public"
+    },
+    "dependencies": {
+        "yaml": "^2.8.1"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^21.2.2",
+        "@commitlint/config-conventional": "^21.2.2",
+        "@eslint/js": "^9.39.2",
+        "@stryker-mutator/core": "^9.6.1",
+        "@stryker-mutator/jest-runner": "^9.6.1",
+        "@stryker-mutator/typescript-checker": "^9.6.1",
+        "@types/jest": "^30.0.0",
+        "@types/node": "^22.10.0",
+        "eslint": "^9.39.2",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-unicorn": "^65.0.1",
+        "expect-type": "^1.4.0",
+        "fast-check": "^4.9.0",
+        "globals": "^17.11.0",
+        "husky": "^9.1.7",
+        "jest": "^30.3.0",
+        "npm-check-updates": "^23.0.2",
+        "prettier": "^3.8.1",
+        "ts-jest": "^29.4.6",
+        "ts-node": "^10.9.2",
+        "tsx": "^4.21.0",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.56.1"
+    }
+}

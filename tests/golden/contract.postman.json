@@ -1,0 +1,586 @@
+{
+  "info": {
+    "_postman_id": "0c6bf3de-7af0-488a-81ec-b6786c529293",
+    "name": "Fixture API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+      {
+        "name": "Products",
+        "id": "13af92d0-90de-4405-8769-11a1e0d9d6ab",
+        "item": [
+          {
+            "name": "List products",
+            "id": "d5c74de1-9776-4fb2-8f7a-edff1dacbed0",
+            "request": {
+              "method": "GET",
+              "header": [
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "url": {
+                "raw": "{{baseUrl}}/products?page=1",
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "path": [
+                  "products"
+                ],
+                "query": [
+                  {
+                    "key": "page",
+                    "value": "1"
+                  }
+                ]
+              },
+              "description": "List products"
+            },
+            "response": [
+              {
+                "id": "0fdcb449-dac9-44c5-8c4d-47bd4bb82aeb",
+                "name": "200 Response",
+                "originalRequest": {
+                  "method": "GET",
+                  "header": [],
+                  "url": {
+                    "raw": "{{baseUrl}}/products?page=1",
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "path": [
+                      "products"
+                    ],
+                    "query": [
+                      {
+                        "key": "page",
+                        "value": "1"
+                      }
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "cookie": [],
+                "body": "{\n  \"success\": true,\n  \"status\": 200,\n  \"message\": \"Products\",\n  \"data\": [\n    {\n      \"id\": \"65dc8a99604c307b702b5ccc\",\n      \"title\": \"Seeded Product\",\n      \"price\": 19.99,\n      \"active\": true,\n      \"related\": [\n        null\n      ]\n    }\n  ]\n}"
+              }
+            ]
+          },
+          {
+            "name": "Create a product",
+            "id": "5ebcb50b-83f9-47d7-8a3c-b7662d9c543e",
+            "request": {
+              "method": "POST",
+              "auth": {
+                "type": "bearer",
+                "bearer": [
+                  {
+                    "key": "token",
+                    "value": "{{token}}",
+                    "type": "string"
+                  }
+                ]
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"id\": \"65dc8a99604c307b702b5ccc\",\n  \"title\": \"Seeded Product\",\n  \"price\": 19.99,\n  \"active\": true,\n  \"related\": [\n    null\n  ]\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{baseUrl}}/products",
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "path": [
+                  "products"
+                ]
+              },
+              "description": "Create a product"
+            },
+            "response": [
+              {
+                "id": "45c92896-5984-4fda-8266-cc6ebd7397ce",
+                "name": "201 Response",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id\": \"65dc8a99604c307b702b5ccc\",\n  \"title\": \"Seeded Product\",\n  \"price\": 19.99,\n  \"active\": true,\n  \"related\": [\n    null\n  ]\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{baseUrl}}/products",
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "path": [
+                      "products"
+                    ]
+                  }
+                },
+                "status": "Created",
+                "code": 201,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "cookie": [],
+                "body": ""
+              },
+              {
+                "id": "1b11ef31-8730-4379-87bd-5302c3224c12",
+                "name": "401 Response",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id\": \"65dc8a99604c307b702b5ccc\",\n  \"title\": \"Seeded Product\",\n  \"price\": 19.99,\n  \"active\": true,\n  \"related\": [\n    null\n  ]\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{baseUrl}}/products",
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "path": [
+                      "products"
+                    ]
+                  }
+                },
+                "status": "Unauthorized",
+                "code": 401,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "cookie": [],
+                "body": ""
+              }
+            ]
+          },
+          {
+            "name": "Get a product",
+            "id": "d3339174-26bb-4a2b-871b-c4e5da6179bd",
+            "request": {
+              "method": "GET",
+              "header": [
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "url": {
+                "raw": "{{baseUrl}}/products/65dc8a99604c307b702b5ccc",
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "path": [
+                  "products",
+                  "65dc8a99604c307b702b5ccc"
+                ]
+              },
+              "description": "Get a product"
+            },
+            "response": [
+              {
+                "id": "58c4390e-7d30-492b-8f33-3a33fdd654ad",
+                "name": "200 Response",
+                "originalRequest": {
+                  "method": "GET",
+                  "header": [],
+                  "url": {
+                    "raw": "{{baseUrl}}/products/65dc8a99604c307b702b5ccc",
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "path": [
+                      "products",
+                      "65dc8a99604c307b702b5ccc"
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "cookie": [],
+                "body": "{\n  \"success\": true,\n  \"status\": 200,\n  \"message\": \"The product\",\n  \"data\": {\n    \"id\": \"65dc8a99604c307b702b5ccc\",\n    \"title\": \"Seeded Product\",\n    \"price\": 19.99,\n    \"active\": true,\n    \"related\": [\n      null\n    ]\n  }\n}"
+              },
+              {
+                "id": "5b7667fb-714d-48b2-8410-baf3f676ecf9",
+                "name": "404 Response",
+                "originalRequest": {
+                  "method": "GET",
+                  "header": [],
+                  "url": {
+                    "raw": "{{baseUrl}}/products/65dc8a99604c307b702b5ccc",
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "path": [
+                      "products",
+                      "65dc8a99604c307b702b5ccc"
+                    ]
+                  }
+                },
+                "status": "Not Found",
+                "code": 404,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "cookie": [],
+                "body": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cart",
+        "id": "6d3cbd9d-a411-4edf-86df-f74aab3efd90",
+        "item": [
+          {
+            "name": "Get cart",
+            "id": "b5987b77-dac9-4f32-80b2-35f78cb4daea",
+            "request": {
+              "method": "GET",
+              "auth": {
+                "type": "bearer",
+                "bearer": [
+                  {
+                    "key": "token",
+                    "value": "{{token}}",
+                    "type": "string"
+                  }
+                ]
+              },
+              "header": [
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "url": {
+                "raw": "{{baseUrl}}/cart",
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "path": [
+                  "cart"
+                ]
+              },
+              "description": "Get cart"
+            },
+            "response": [
+              {
+                "id": "4f6b2345-24cf-48e3-8e9f-1f55f97a29be",
+                "name": "200 Response",
+                "originalRequest": {
+                  "method": "GET",
+                  "header": [],
+                  "url": {
+                    "raw": "{{baseUrl}}/cart",
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "path": [
+                      "cart"
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "cookie": [],
+                "body": ""
+              }
+            ]
+          },
+          {
+            "name": "Add to cart",
+            "id": "a1272851-7f26-4c18-81fc-04b821449faf",
+            "request": {
+              "method": "POST",
+              "auth": {
+                "type": "bearer",
+                "bearer": [
+                  {
+                    "key": "token",
+                    "value": "{{token}}",
+                    "type": "string"
+                  }
+                ]
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"productId\": \"65dc8a99604c307b702b5ccc\",\n  \"quantity\": 2\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{baseUrl}}/cart",
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "path": [
+                  "cart"
+                ]
+              },
+              "description": "Add to cart"
+            },
+            "response": []
+          },
+          {
+            "name": "Probe: a quantity the schema forbids",
+            "id": "a1272851-7f26-4c18-81fc-04b821449faf",
+            "request": {
+              "method": "POST",
+              "auth": {
+                "type": "bearer",
+                "bearer": [
+                  {
+                    "key": "token",
+                    "value": "{{token}}",
+                    "type": "string"
+                  }
+                ]
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"productId\": \"65dc8a99604c307b702b5ccc\",\n  \"quantity\": 0\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{baseUrl}}/cart",
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "path": [
+                  "cart"
+                ]
+              },
+              "description": "Zero, where the contract requires at least one."
+            },
+            "response": []
+          },
+          {
+            "name": "Probe: add without a token",
+            "id": "3a80efa7-3288-47d8-8d7e-06fe60e013aa",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Debug",
+                  "value": "probe"
+                }
+              ],
+              "url": {
+                "raw": "{{baseUrl}}/cart?dryRun=true",
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "path": [
+                  "cart"
+                ],
+                "query": [
+                  {
+                    "key": "dryRun",
+                    "value": "true"
+                  }
+                ]
+              },
+              "description": "The contract describes the 401 but not a request that earns one."
+            },
+            "response": []
+          }
+        ]
+      },
+      {
+        "name": "Account & Auth",
+        "id": "3d3c4ad6-6d45-473f-8a78-f55f10b38341",
+        "item": [
+          {
+            "name": "Log in",
+            "id": "2e36917a-5d2e-4d6a-8a92-791ffa935ad2",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"correct-horse\"\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{baseUrl}}/account/login",
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "path": [
+                  "account",
+                  "login"
+                ]
+              },
+              "description": "Log in"
+            },
+            "response": [
+              {
+                "id": "832c463b-b406-4e23-8b08-c3eb88cea804",
+                "name": "200 Response",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"correct-horse\"\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{baseUrl}}/account/login",
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "path": [
+                      "account",
+                      "login"
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "cookie": [],
+                "body": ""
+              }
+            ]
+          }
+        ]
+      }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+opencollection: 1.0.0
+info:
+  name: Fixture API
+config:
+  environments:
+    - name: Local
+      variables:
+        - name: baseUrl
+          value: http://localhost:3000
+    - name: Production
+      variables:
+        - name: baseUrl
+          value: https://api.example.com
+items:
+  - info:
+      name: Products
+      type: folder
+      seq: 1
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: List products
+          type: http
+          seq: 1
+          tags:
+            - Products
+        http:
+          method: GET
+          url: "{{baseUrl}}/products?page=1"
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+        examples:
+          - name: 200 Response
+            description: Products
+            request:
+              url: "{{baseUrl}}/products?page=1"
+              method: GET
+            response:
+              status: 200
+              statusText: OK
+              headers:
+                - name: Content-Type
+                  value: application/json
+              body:
+                type: json
+                data: |-
+                  {
+                    "success": true,
+                    "status": 200,
+                    "message": "Products",
+                    "data": [
+                      {
+                        "id": "65dc8a99604c307b702b5ccc",
+                        "title": "Seeded Product",
+                        "price": 19.99,
+                        "active": true,
+                        "related": [
+                          null
+                        ]
+                      }
+                    ]
+                  }
+      - info:
+          name: Create a product
+          type: http
+          seq: 2
+          tags:
+            - Products
+        http:
+          method: POST
+          url: "{{baseUrl}}/products"
+          body:
+            type: json
+            data: |-
+              {
+                "id": "65dc8a99604c307b702b5ccc",
+                "title": "Seeded Product",
+                "price": 19.99,
+                "active": true,
+                "related": [
+                  null
+                ]
+              }
+          auth:
+            type: bearer
+            token: "{{token}}"
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+        examples:
+          - name: 201 Response
+            description: Created
+            request:
+              url: "{{baseUrl}}/products"
+              method: POST
+              body:
+                type: json
+                data: |-
+                  {
+                    "id": "65dc8a99604c307b702b5ccc",
+                    "title": "Seeded Product",
+                    "price": 19.99,
+                    "active": true,
+                    "related": [
+                      null
+                    ]
+                  }
+            response:
+              status: 201
+              statusText: Created
+              headers:
+                - name: Content-Type
+                  value: application/json
+          - name: 401 Response
+            description: Unauthorized
+            request:
+              url: "{{baseUrl}}/products"
+              method: POST
+              body:
+                type: json
+                data: |-
+                  {
+                    "id": "65dc8a99604c307b702b5ccc",
+                    "title": "Seeded Product",
+                    "price": 19.99,
+                    "active": true,
+                    "related": [
+                      null
+                    ]
+                  }
+            response:
+              status: 401
+              statusText: Unauthorized
+              headers:
+                - name: Content-Type
+                  value: application/json
+      - info:
+          name: Get a product
+          type: http
+          seq: 3
+          tags:
+            - Products
+        http:
+          method: GET
+          url: "{{baseUrl}}/products/65dc8a99604c307b702b5ccc"
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+        examples:
+          - name: 200 Response
+            description: The product
+            request:
+              url: "{{baseUrl}}/products/65dc8a99604c307b702b5ccc"
+              method: GET
+            response:
+              status: 200
+              statusText: OK
+              headers:
+                - name: Content-Type
+                  value: application/json
+              body:
+                type: json
+                data: |-
+                  {
+                    "success": true,
+                    "status": 200,
+                    "message": "The product",
+                    "data": {
+                      "id": "65dc8a99604c307b702b5ccc",
+                      "title": "Seeded Product",
+                      "price": 19.99,
+                      "active": true,
+                      "related": [
+                        null
+                      ]
+                    }
+                  }
+          - name: 404 Response
+            description: Not Found
+            request:
+              url: "{{baseUrl}}/products/65dc8a99604c307b702b5ccc"
+              method: GET
+            response:
+              status: 404
+              statusText: Not Found
+              headers:
+                - name: Content-Type
+                  value: application/json
+  - info:
+      name: Cart
+      type: folder
+      seq: 2
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: Get cart
+          type: http
+          seq: 1
+          tags:
+            - Cart
+        http:
+          method: GET
+          url: "{{baseUrl}}/cart"
+          auth:
+            type: bearer
+            token: "{{token}}"
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+        examples:
+          - name: 200 Response
+            description: Cart items
+            request:
+              url: "{{baseUrl}}/cart"
+              method: GET
+            response:
+              status: 200
+              statusText: OK
+              headers:
+                - name: Content-Type
+                  value: application/json
+      - info:
+          name: Add to cart
+          type: http
+          seq: 2
+          tags:
+            - Cart
+        http:
+          method: POST
+          url: "{{baseUrl}}/cart"
+          body:
+            type: json
+            data: |-
+              {
+                "productId": "65dc8a99604c307b702b5ccc",
+                "quantity": 2
+              }
+          auth:
+            type: bearer
+            token: "{{token}}"
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+      - info:
+          name: "Probe: a quantity the schema forbids"
+          type: http
+          seq: 3
+          tags:
+            - Probe
+        http:
+          method: POST
+          url: "{{baseUrl}}/cart"
+          body:
+            type: json
+            data: |-
+              {
+                "productId": "65dc8a99604c307b702b5ccc",
+                "quantity": 0
+              }
+          auth:
+            type: bearer
+            token: "{{token}}"
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+      - info:
+          name: "Probe: add without a token"
+          type: http
+          seq: 4
+          tags:
+            - Probe
+        http:
+          method: POST
+          url: "{{baseUrl}}/cart?dryRun=true"
+          headers:
+            - name: X-Debug
+              value: probe
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+  - info:
+      name: Account & Auth
+      type: folder
+      seq: 3
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: Log in
+          type: http
+          seq: 1
+          tags:
+            - Auth
+        http:
+          method: POST
+          url: "{{baseUrl}}/account/login"
+          body:
+            type: json
+            data: |-
+              {
+                "email": "user@example.com",
+                "password": "correct-horse"
+              }
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+        examples:
+          - name: 200 Response
+            description: Logged in
+            request:
+              url: "{{baseUrl}}/account/login"
+              method: POST
+              body:
+                type: json
+                data: |-
+                  {
+                    "email": "user@example.com",
+                    "password": "correct-horse"
+                  }
+            response:
+              status: 200
+              statusText: OK
+              headers:
+                - name: Content-Type
+                  value: application/json
+bundled: true

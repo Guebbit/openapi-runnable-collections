@@ -1,0 +1,11 @@
+coverage/
+dist/
+node_modules/
+reports/
+.stryker-tmp/
+local/
+package-lock.json
+
+# Golden fixtures are BYTE-COMPARED against generated output. Formatting them would rewrite the
+# very thing under test, and the failure would look like a generator bug rather than a formatter.
+tests/golden/

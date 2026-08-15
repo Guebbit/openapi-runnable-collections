@@ -1,0 +1,5 @@
+* text=auto
+
+# Byte-compared against generated output, so the line endings have to survive a checkout on
+# Windows exactly as they were committed.
+tests/golden/** -text

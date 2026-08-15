@@ -1,0 +1,322 @@
+{
+  "uuid": "b112a43e-8f9b-4b8e-8c0a-17f7a2d9547d",
+  "lastMigration": 33,
+  "name": "Fixture API",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+      {
+        "uuid": "794086ab-b0a3-45d5-8740-2a02a7f2bced",
+        "type": "http",
+        "documentation": "List products",
+        "method": "get",
+        "endpoint": "products",
+        "responses": [
+          {
+            "uuid": "edd3c4d8-8548-4395-8b6d-3c249b0ae5e7",
+            "body": "{\n  \"success\": true,\n  \"status\": 200,\n  \"message\": \"Products\",\n  \"data\": [\n    {\n      \"id\": \"65dc8a99604c307b702b5ccc\",\n      \"title\": \"Seeded Product\",\n      \"price\": 19.99,\n      \"active\": true,\n      \"related\": [\n        null\n      ]\n    }\n  ]\n}",
+            "latency": 0,
+            "statusCode": 200,
+            "label": "Products",
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "bodyType": "INLINE",
+            "filePath": "",
+            "databucketID": "",
+            "sendFileAsBody": false,
+            "rules": [],
+            "rulesOperator": "OR",
+            "disableTemplating": false,
+            "fallbackTo404": false,
+            "default": true,
+            "crudKey": "id",
+            "callbacks": []
+          }
+        ],
+        "responseMode": null,
+        "streamingMode": null,
+        "streamingInterval": 0
+      },
+      {
+        "uuid": "0cc65a6f-4915-4492-8bee-f709df02a074",
+        "type": "http",
+        "documentation": "Create a product",
+        "method": "post",
+        "endpoint": "products",
+        "responses": [
+          {
+            "uuid": "ef0806f1-d1d6-4b37-82c2-5f03f1d5f56b",
+            "body": "",
+            "latency": 0,
+            "statusCode": 201,
+            "label": "Created",
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "bodyType": "INLINE",
+            "filePath": "",
+            "databucketID": "",
+            "sendFileAsBody": false,
+            "rules": [],
+            "rulesOperator": "OR",
+            "disableTemplating": false,
+            "fallbackTo404": false,
+            "default": true,
+            "crudKey": "id",
+            "callbacks": []
+          },
+          {
+            "uuid": "6e53aedc-a924-4eb7-87bc-9a5ace8636d1",
+            "body": "",
+            "latency": 0,
+            "statusCode": 401,
+            "label": "Unauthorized",
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "bodyType": "INLINE",
+            "filePath": "",
+            "databucketID": "",
+            "sendFileAsBody": false,
+            "rules": [],
+            "rulesOperator": "OR",
+            "disableTemplating": false,
+            "fallbackTo404": false,
+            "default": false,
+            "crudKey": "id",
+            "callbacks": []
+          }
+        ],
+        "responseMode": null,
+        "streamingMode": null,
+        "streamingInterval": 0
+      },
+      {
+        "uuid": "17c15715-7855-4c8e-82db-06846026063a",
+        "type": "http",
+        "documentation": "Get a product",
+        "method": "get",
+        "endpoint": "products/:id",
+        "responses": [
+          {
+            "uuid": "af69ad93-d331-44af-85d1-312bc365d287",
+            "body": "{\n  \"success\": true,\n  \"status\": 200,\n  \"message\": \"The product\",\n  \"data\": {\n    \"id\": \"65dc8a99604c307b702b5ccc\",\n    \"title\": \"Seeded Product\",\n    \"price\": 19.99,\n    \"active\": true,\n    \"related\": [\n      null\n    ]\n  }\n}",
+            "latency": 0,
+            "statusCode": 200,
+            "label": "The product",
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "bodyType": "INLINE",
+            "filePath": "",
+            "databucketID": "",
+            "sendFileAsBody": false,
+            "rules": [],
+            "rulesOperator": "OR",
+            "disableTemplating": false,
+            "fallbackTo404": false,
+            "default": true,
+            "crudKey": "id",
+            "callbacks": []
+          },
+          {
+            "uuid": "764988f2-819f-4c25-8ab0-68b7d868d15f",
+            "body": "",
+            "latency": 0,
+            "statusCode": 404,
+            "label": "Not Found",
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "bodyType": "INLINE",
+            "filePath": "",
+            "databucketID": "",
+            "sendFileAsBody": false,
+            "rules": [],
+            "rulesOperator": "OR",
+            "disableTemplating": false,
+            "fallbackTo404": false,
+            "default": false,
+            "crudKey": "id",
+            "callbacks": []
+          }
+        ],
+        "responseMode": null,
+        "streamingMode": null,
+        "streamingInterval": 0
+      },
+      {
+        "uuid": "890a7f8e-02ad-427c-8f56-69d211ea3ec8",
+        "type": "http",
+        "documentation": "Get cart",
+        "method": "get",
+        "endpoint": "cart",
+        "responses": [
+          {
+            "uuid": "8322dbb6-432c-4457-808f-eaf3c8732c1d",
+            "body": "",
+            "latency": 0,
+            "statusCode": 200,
+            "label": "Cart items",
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "bodyType": "INLINE",
+            "filePath": "",
+            "databucketID": "",
+            "sendFileAsBody": false,
+            "rules": [],
+            "rulesOperator": "OR",
+            "disableTemplating": false,
+            "fallbackTo404": false,
+            "default": true,
+            "crudKey": "id",
+            "callbacks": []
+          }
+        ],
+        "responseMode": null,
+        "streamingMode": null,
+        "streamingInterval": 0
+      },
+      {
+        "uuid": "fc7e94b3-68e9-4a50-88b2-a02f1b41c061",
+        "type": "http",
+        "documentation": "Add to cart",
+        "method": "post",
+        "endpoint": "cart",
+        "responses": [],
+        "responseMode": null,
+        "streamingMode": null,
+        "streamingInterval": 0
+      },
+      {
+        "uuid": "a6a8647e-e4dc-47c8-8ba1-c2933385bed4",
+        "type": "http",
+        "documentation": "Log in",
+        "method": "post",
+        "endpoint": "account/login",
+        "responses": [
+          {
+            "uuid": "c3850b0d-c850-4a3e-8942-f17f38cfc9d9",
+            "body": "",
+            "latency": 0,
+            "statusCode": 200,
+            "label": "Logged in",
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "bodyType": "INLINE",
+            "filePath": "",
+            "databucketID": "",
+            "sendFileAsBody": false,
+            "rules": [],
+            "rulesOperator": "OR",
+            "disableTemplating": false,
+            "fallbackTo404": false,
+            "default": true,
+            "crudKey": "id",
+            "callbacks": []
+          }
+        ],
+        "responseMode": null,
+        "streamingMode": null,
+        "streamingInterval": 0
+      }
+  ],
+  "rootChildren": [
+      {
+        "type": "route",
+        "uuid": "794086ab-b0a3-45d5-8740-2a02a7f2bced"
+      },
+      {
+        "type": "route",
+        "uuid": "0cc65a6f-4915-4492-8bee-f709df02a074"
+      },
+      {
+        "type": "route",
+        "uuid": "17c15715-7855-4c8e-82db-06846026063a"
+      },
+      {
+        "type": "route",
+        "uuid": "890a7f8e-02ad-427c-8f56-69d211ea3ec8"
+      },
+      {
+        "type": "route",
+        "uuid": "fc7e94b3-68e9-4a50-88b2-a02f1b41c061"
+      },
+      {
+        "type": "route",
+        "uuid": "a6a8647e-e4dc-47c8-8ba1-c2933385bed4"
+      }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With, Accept-Language"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}

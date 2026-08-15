@@ -1,0 +1,12 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        // Jest runs the transformed output through its own CommonJS registry. The published build
+        // stays ESM — this override applies to the test run only.
+        "module": "CommonJS",
+        "moduleResolution": "node",
+        "verbatimModuleSyntax": false,
+        "types": ["node", "jest"]
+    },
+    "include": ["src/**/*.ts", "tests/**/*.ts"]
+}

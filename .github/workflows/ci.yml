@@ -1,0 +1,279 @@
+name: CI
+
+on:
+    # Run on every PR and on direct pushes to main.
+    # This gives fast feedback for feature branches and protects main.
+    pull_request:
+    push:
+        branches:
+            - main
+
+concurrency:
+    # Cancel stale runs for the same branch/PR when newer commits arrive.
+    group: ci-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    NODE_VERSION: 22
+
+jobs:
+    commitlint:
+        # Lint commit messages against the conventional-commit rules in commitlint.config.cjs.
+        # Runs on PRs (gates the merge) and on push to main (backstop for commits made with
+        # --no-verify or on a machine where the Husky hook never installed).
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+              with:
+                  # Need full history to walk the commit range.
+                  fetch-depth: 0
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Lint commit messages (PR)
+              if: github.event_name == 'pull_request'
+              run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+
+            - name: Lint commit messages (push)
+              if: github.event_name == 'push'
+              run: npx commitlint --from ${{ github.event.before }} --to ${{ github.event.after }} --verbose
+
+    lint:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Lint
+              run: npm run lint
+
+    prettier:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Check formatting
+              run: npm run prettier:check
+
+    typecheck:
+        # The type tests in tests/types.test.ts are enforced HERE and nowhere else: ts-jest runs in
+        # transpile-only mode, so a type error never fails a jest run.
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Type check
+              run: npm run typecheck
+
+    build:
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Build
+              run: npm run build
+
+    test:
+        # The whole supported range from `engines`, not just one version: the package targets
+        # es2022 and reads node:http and node:crypto, and a helper reaching past that would only
+        # fail on the oldest runtime.
+        strategy:
+            fail-fast: false
+            matrix:
+                node: [20, 22, 24]
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ matrix.node }}
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Run the suite with coverage thresholds
+              run: npm run test:coverage -- --runInBand
+
+    test-pack:
+        # Installs a real tarball and imports it as both ESM and CJS. Catches a broken exports map,
+        # a missing files entry or a stale dist module — the failures that ship green because no
+        # unit test ever resolves the package the way a consumer does.
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Packaging smoke test
+              run: npm run test:pack
+
+    test-mutation:
+        # Gates on the per-file baseline in mutation-baseline.json, not on a global percentage: a
+        # global number lets a strong file carry a weak one.
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Run mutation testing
+              run: npm run test:mutation -- --concurrency 2
+
+            - name: Check per-file mutation baseline
+              run: npm run test:mutation:check
+
+            - name: Upload mutation report
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: mutation-report
+                  path: reports/mutation/
+                  retention-days: 14
+
+    audit:
+        # Fail on known high/critical severity vulnerabilities in production dependencies.
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Audit dependencies
+              run: npm audit --omit=dev --audit-level=high
+
+    ci:
+        # Single status check to require in branch protection, so adding/renaming jobs above
+        # doesn't require updating the required-checks list every time.
+        if: always()
+        needs:
+            - commitlint
+            - lint
+            - prettier
+            - typecheck
+            - build
+            - test
+            - test-pack
+            - test-mutation
+            - audit
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: read
+        steps:
+            - name: Check all jobs succeeded
+              run: |
+                  if [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = "true" ]; then
+                      echo "One or more required jobs failed."
+                      exit 1
+                  fi

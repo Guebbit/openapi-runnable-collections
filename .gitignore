@@ -1,0 +1,55 @@
+# Unversioned files and folders.
+# References at https://git-scm.com/docs/gitignore.
+
+# IDE files
+.idea
+.vscode
+
+# npm run build
+dist/
+
+# Test output
+coverage/
+
+# Stryker mutation testing
+.stryker-tmp/
+stryker.log
+
+# Machine-specific settings — see .env-example
+.env
+
+# The parity harness against a sibling private checkout. Useful locally, meaningless to anyone
+# who does not have that repo beside this one.
+local/
+
+# Finder's configuration files (Mac).
+.DS_Store
+
+# Node.js modules.
+node_modules/
+
+# NPM's shrinkwrap. We're using `package-lock.json` instead.
+npm-shrinkwrap.json
+
+# Yarn's lockfile, Plug'n'Play, folder and settings.
+yarn.lock
+.pnp.*
+.yarn/
+.yarnrc
+.yarnrc.yaml
+
+# PNPM's lockfile, workspaces and hooks.
+pnpm-lock.yaml
+pnpm-workspaces.yaml
+pnpmfile.js
+
+# Log's files.
+*.log
+*.log.*
+
+# Stryker's incremental cache is COMMITTED — CI can only reuse what is in the repo, and an ignored
+# cache makes incremental mode a local-only optimisation that looks enabled. Git does not descend
+# into an excluded directory, so the negation has to sit beside a pattern that is not the bare
+# directory name.
+reports/*
+!reports/stryker-incremental.json

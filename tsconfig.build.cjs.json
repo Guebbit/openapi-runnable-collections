@@ -1,0 +1,19 @@
+{
+    // See the note in tsconfig.build.esm.json for why the declarations are emitted per format.
+
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": false,
+        "module": "CommonJS",
+        "moduleResolution": "node",
+        // `verbatimModuleSyntax` forbids the import/export rewriting a CommonJS emit is made of.
+        // It stays on for the ESM build and for the typecheck, which is where it earns its keep.
+        "verbatimModuleSyntax": false,
+        "outDir": "./dist/cjs",
+        "rootDir": "src",
+        "sourceMap": true,
+        "declaration": true,
+        "declarationMap": true
+    },
+    "include": ["src/**/*.ts"]
+}
