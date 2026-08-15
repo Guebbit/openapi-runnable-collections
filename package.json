@@ -87,7 +87,7 @@
         "@stryker-mutator/typescript-checker": "^9.6.1",
         "@types/jest": "^30.0.0",
         "@types/node": "^22.10.0",
-        "eslint": "^9.39.2",
+        "eslint": "^10.8.1",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-unicorn": "^65.0.1",
         "expect-type": "^1.4.0",
